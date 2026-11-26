@@ -61,7 +61,7 @@ export default function EnquiryForm() {
 
   if (reference) return <div className="card" role="status"><h3>Enquiry received</h3><p>Your reference is <strong>{reference}</strong>.</p></div>;
 
-  return <form className="booking-form enquiry-form card" onSubmit={submit}>
+  return <form className="booking-form enquiry-form card" data-spotlight onSubmit={submit}>
     <div className="form-row">
       <label>Full name<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
       <label>Phone<input name="phone" type="tel" autoComplete="tel" required minLength={7} maxLength={24} /></label>

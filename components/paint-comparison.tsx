@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { photos } from "../lib/photos";
+import { comparisonPhoto } from "../lib/editorial";
 import WorkshopImage from "./workshop-image";
 
 export default function PaintComparison() {
   const [position, setPosition] = useState(50);
 
-  return <section className="detail-tool" aria-labelledby="paint-comparison-title">
+  return <section className="detail-tool editorial-panel" data-spotlight aria-labelledby="paint-comparison-title">
     <h3 id="paint-comparison-title">Before and after paint</h3>
-    <p>Illustrative comparison using simulated swirls over the same workshop photo.</p>
+    <p>Slide to see how paint correction can improve clarity. The swirls are simulated on an AI-generated image.</p>
     <div className="paint-comparison" style={{ "--split": position + "%" } as CSSProperties}>
-      <WorkshopImage photo={photos.tata} sizes="(max-width: 800px) 90vw, 45vw" />
+      <WorkshopImage photo={comparisonPhoto} sizes="(max-width: 800px) 90vw, 45vw" />
       <div className="paint-before" aria-hidden="true" />
       <div className="paint-handle" aria-hidden="true"><span>↔</span></div>
       <span className="paint-label paint-label-before" aria-hidden="true">Before</span>

@@ -14,6 +14,8 @@ npm run dev
 
 Open [the local site](http://localhost:3000). For local development, bookings use SQLite in the ignored `.ultrashine` directory when `MONGODB_URI` is empty. Production booking writes require MongoDB. Build with `npm run build` and start with `npm start`.
 
+GitHub Actions runs a clean install, production build and TypeScript check on updates to `main` and pull requests. The workflow keeps the build separate from hosting and uses no application credentials.
+
 ## Booking configuration
 
 - Local sample hours are 09:00, 11:00, 13:00 and 15:00, Monday through Saturday. The booking window is 60 days. Confirm hours and service capacity before opening bookings to customers.

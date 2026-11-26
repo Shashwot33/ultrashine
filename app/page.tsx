@@ -1,119 +1,115 @@
+import Image from "next/image";
 import Link from "next/link";
-import { graphenePost, studios } from "../lib/brand";
-import { photos } from "../lib/photos";
+import { facebook, studios } from "../lib/brand";
+import { services } from "../lib/services";
 import ScrollEffects from "../components/scroll-effects";
-import EnquiryForm from "../components/enquiry-form";
 import SiteEntrance from "../components/site-entrance";
-import ServiceIndex from "../components/service-index";
-import BrandStrip from "../components/brand-strip";
-import WorkshopImage from "../components/workshop-image";
 import GoogleReviews from "../components/google-reviews";
-import PaintComparison from "../components/paint-comparison";
-import ProtectionMap from "../components/protection-map";
-import StudioSequence from "../components/studio-sequence";
-import QuoteEstimator from "../components/quote-estimator";
-import WaterBeading from "../components/water-beading";
-import StudioHero from "../components/studio-hero";
+import { StudioLocations, WorkshopBrands, WorkshopDetails, WorkshopVisit } from "../components/workshop-home";
+import HomeNavigation from "../components/home-navigation";
+import HoverShowcase from "../components/hover-showcase";
+import "./reference-home.css";
 
-const stages = [
-  { title: "Inspect", text: "Inspection lights reveal swirls, marks and uneven reflections. The paint condition determines what comes next.", spec: "Finish assessment", photo: photos.bmw },
-  { title: "Correct", text: "Machine polishing can restore clarity where the paint needs correction. The finish is checked under the lights as the work progresses.", spec: "Machine polishing", photo: photos.panel },
-  { title: "Protect", text: "Graphene coating adds gloss and helps protect against outdoor exposure. Clear film gives high-impact areas an extra barrier against road debris.", spec: "Graphene coating or PPF", photo: photos.neta },
+const cards = [
+  { service: services[1], image: "coating", alt: "Applying graphene coating with a suede pad" },
+  { service: services[2], image: "film", alt: "Applying clear paint protection film with a squeegee" },
+  { service: services[0], image: "correction", alt: "Machine polishing a red paint panel" },
+  { service: services[3], image: "interior", alt: "Using a detailing brush on dashboard vents" },
 ];
 
+const washOptions = [
+  { service: services[4], benefits: ["Exterior wash", "Wheel-face rinse", "Hand dry"] },
+  { service: services[5], benefits: ["Exterior and wheel cleaning", "Cabin vacuum", "Interior glass cleaning"] },
+  { service: services[6], benefits: ["Full-service wash", "Cabin surface wipe-down", "Exterior trim care"] },
+];
+
+const washMenu = [
+  { service: services[4], image: "editorial/suv", alt: "A dark SUV in a wash bay" },
+  { service: services[5], image: "treatments/wash", alt: "A technician rinsing foam from an SUV" },
+  { service: services[3], image: "treatments/interior", alt: "A detailing brush cleaning a dashboard vent" },
+  { service: services[6], image: "treatments/correction", alt: "A technician refining a painted panel" },
+  { service: services[1], image: "treatments/coating", alt: "Coating being applied to a painted panel" },
+];
 export default function Home() {
-  return <>
+  const configuredWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+  const publicWhatsApp = /^\d{7,15}$/.test(configuredWhatsApp) ? configuredWhatsApp : "";
+  return <div className="ref-home" id="home">
     <ScrollEffects />
     <SiteEntrance />
-    <StudioHero />
+    <HomeNavigation />
 
-    <section className="approach-intro" id="approach" aria-labelledby="approach-title">
-      <div className="approach-intro-heading" data-reveal>
-        <p className="eyebrow">Car brands in Nepal</p>
-        <h2 id="approach-title">Our approach <em>to every car.</em></h2>
-      </div>
-      <BrandStrip />
-      <div className="approach-intro-copy">
-        <p>We inspect the paint first, then choose a finish and protection suited to your car and the roads you drive.</p>
-        <Link className="button" href="#booking">Start your detail</Link>
+    <section className="ref-hero" aria-labelledby="hero-title">
+      <h1 className="ref-sr" id="hero-title" tabIndex={-1}>UltraShine Nepal</h1>
+      <div className="ref-hero-logo" aria-hidden="true">
+        <Image src="/images/editorial/ultrashine-mark.webp" alt="" width={934} height={350} preload />
       </div>
     </section>
 
-    <section className="section approach" aria-labelledby="process-title">
-      <div className="approach-heading">
-        <p className="eyebrow">The detailing process</p>
-        <h2 id="process-title">It starts<br />with the paint.</h2>
-        <p>We look at what the vehicle needs before choosing a treatment.</p>
+    <section className="ref-section" id="services" aria-labelledby="ref-services-title">
+      <h2 id="ref-services-title" className="ref-cards-title" data-reveal>Expert Car Detailing: From Luxury Brands to Your Everyday Ride in Nepal</h2>
+      <div className="ref-service-cards">
+        {cards.map(({ service, image, alt }) => <article key={service.id} data-reveal>
+          <Image src={"/images/treatments/" + image + ".webp"} alt={alt} fill sizes="(max-width: 650px) 48vw, 24vw" />
+          <Link className="ref-card-book" href={"/booking?service=" + service.id} aria-label={"Book " + service.name}>Book Now</Link>
+          <div className="ref-card-copy"><h3><Link href={"/services/" + service.id}>{service.name}</Link></h3><p>{service.detail}</p></div>
+        </article>)}
       </div>
-      <div className="approach-stage-window">
-        <div className="approach-stages">
-          {stages.map((stage, index) => <article className="stage-story" key={stage.title}>
-            <div className="stage-photo">
-              <WorkshopImage photo={stage.photo} sizes="(max-width: 800px) 92vw, (max-width: 1600px) 55vw, 880px" />
-            </div>
-            <div className="stage-copy"><p className="media-index">{String(index + 1).padStart(2, "0")} / 03</p><h3>{stage.title}</h3><p>{stage.text}</p><p className="spec-tag">{stage.spec}</p></div>
-          </article>)}
+    </section>
+
+    <section className="ref-section ref-wash" id="washing" aria-labelledby="ref-wash-title">
+      <div data-reveal>
+        <h2 id="ref-wash-title">Professional Washing and Car Cleaning</h2>
+        <p>Visit the UltraShine Washing Center for an exterior wash, a cabin refresh, or extra attention to wheels and trim.</p>
+        <ul className="ref-checks">
+          <li>Express exterior washing</li><li>Full-service wash and cabin vacuum</li>
+          <li>Interior detailing</li><li>Paint correction and protection</li>
+        </ul>
+      </div>
+      <Image src="/images/treatments/wash.webp" alt="AI illustration of an UltraShine technician rinsing foam from an SUV" width={1350} height={900} sizes="(max-width: 650px) 94vw, 48vw" />
+    </section>
+
+    <section className="ref-section ref-service-menu" aria-labelledby="ref-menu-title">
+      <h2 id="ref-menu-title" data-reveal>Services we provide</h2>
+      <p>Explore the wash and detailing services available for your vehicle.</p>
+      <HoverShowcase label="Wash and detailing services" action="Book this service ↗" items={washMenu.map(({ service, image, alt }) => ({
+        title: service.name, src: "/images/" + image + ".webp", alt,
+        description: service.detail, href: "/booking?service=" + service.id,
+      }))} />
+      <dl className="ref-stats">
+        <div><dt>{studios.length}</dt><dd>Studios in Kathmandu Valley</dd></div>
+        <div><dt>{washOptions.length}</dt><dd>Wash packages</dd></div>
+        <div><dt>{cards.length}</dt><dd>Detailing treatments</dd></div>
+      </dl>
+    </section>
+
+    <section className="ref-section ref-packages" id="packages" aria-labelledby="ref-packages-title">
+      <h2 id="ref-packages-title">Choose Your Package</h2>
+      <div className="ref-package-grid">
+        {washOptions.map(({ service, benefits }) => <article key={service.id} data-reveal data-spotlight>
+          <h3>{service.name}</h3><p>{service.summary}</p>
+          <ul className="ref-checks">{benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
+          <Link className="ref-button" href={"/booking?service=" + service.id}>Book This Wash</Link>
+        </article>)}
+      </div>
+    </section>
+
+    <WorkshopBrands />
+    <WorkshopDetails />
+    <WorkshopVisit />
+
+    <GoogleReviews title="Our happy clients" />
+
+    <footer className="ref-footer renewed-footer">
+      <div className="footer-identity">
+        <Link href="/" aria-label="UltraShine home"><Image src="/images/editorial/ultrashine-mark.webp" alt="UltraShine Auto Detailing" width={240} height={90} /></Link>
+        <div className="footer-socials">
+          <a href={facebook}>Facebook ↗</a>
+          <a href={process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/explore/search/keyword/?q=UltraShine%20Nepal"}>{process.env.NEXT_PUBLIC_INSTAGRAM_URL ? "Instagram" : "Find on Instagram"} ↗</a>
+          <a href={"https://wa.me/" + (publicWhatsApp || studios[0].phone.slice(1))}>WhatsApp ↗</a>
         </div>
       </div>
-    </section>
-
-    <section className="section service-section" id="services">
-      <p className="eyebrow">Detailing and protection</p>
-      <h2>Find your finish.</h2>
-      <ServiceIndex />
-    </section>
-
-    <section className="section coating-feature" data-reveal>
-      <figure>
-        <WorkshopImage photo={photos.neta} sizes="(max-width: 800px) 90vw, 49vw" />
-        <figcaption>{photos.neta.title}</figcaption>
-      </figure>
-      <div>
-        <p className="eyebrow">Featured treatment</p><h2>Graphene coating.</h2>
-        <p>Bring out the depth of your paint and help protect it from sunlight and everyday environmental contaminants.</p>
-        <div className="actions"><Link className="button" href="/services/ceramic-coating">Coating details</Link><a className="button outline" href="#protection">Try the demos</a></div>
-        <a className="text-link coating-source" href={graphenePost}>Original campaign post</a>
-      </div>
-    </section>
-
-    <section className="section detail-lab" id="protection" aria-labelledby="detail-lab-title">
-      <p className="eyebrow">Explore detailing</p>
-      <h2 id="detail-lab-title">See what changes.</h2>
-      <div className="detail-tools">
-        <PaintComparison />
-        <WaterBeading />
-      </div>
-      <StudioSequence />
-      <div className="detail-tools">
-        <ProtectionMap />
-        <QuoteEstimator />
-      </div>
-    </section>
-
-    <section className="section work-section" id="work">
-      <div className="section-heading">
-        <div><p className="eyebrow">From the workshop</p><h2>Under the lights.</h2></div>
-        <Link className="button outline" href="/gallery">Visit the gallery</Link>
-      </div>
-      <div className="photo-grid work-motion">
-        {[photos.bmw, photos.hyundai, photos.tata].map(photo => <figure key={photo.file} data-reveal>
-          <Link href="/gallery"><WorkshopImage photo={photo} sizes="(max-width: 560px) 90vw, (max-width: 800px) 45vw, 30vw" /></Link>
-          <figcaption>{photo.title}</figcaption>
-        </figure>)}
-      </div>
-    </section>
-
-    <section className="section studio-band" id="studios">
-      <div><p className="eyebrow">Visit UltraShine</p><h2>Find a studio.</h2></div>
-      <div className="studio-list">
-        {studios.map(studio => <div key={studio.name}><h3>{studio.name}</h3><a href={"tel:" + studio.phone}>{studio.display}</a><a className="studio-map" href={studio.maps}>Open in Google Maps</a></div>)}
-      </div>
-    </section>
-
-    <section className="section booking-layout home-booking" id="booking">
-      <div><p className="eyebrow">Appointments</p><h2>Ready for a detail?</h2><p className="intro">Tell us about your vehicle and the services you’re considering.</p><Link href="/booking">Reserve an appointment time</Link></div>
-      <EnquiryForm />
-    </section>
-    <GoogleReviews />
-  </>;
+      <div className="footer-locations"><h2>Find a studio</h2><StudioLocations footer /></div>
+      <div className="footer-utility"><Link href="/booking">Book an appointment ↗</Link><Link href="/contact">Contact UltraShine ↗</Link><a href="#home">Back to top ↑</a></div>
+    </footer>
+  </div>;
 }

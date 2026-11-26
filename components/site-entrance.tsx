@@ -25,18 +25,28 @@ export default function SiteEntrance() {
     try { if (sessionStorage.getItem(entranceKey)) return; } catch {}
     modal.showModal();
     let active = true;
-    const images = Array.from(document.querySelectorAll<HTMLImageElement>(".studio-photo img, .highway-car img"));
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>(".studio-photo img, .ref-hero-logo img"));
     const tasks = [...images.map(image => image.decode()), document.fonts.ready];
     let done = 0;
+    let shown = 0;
+    let frame = 0;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = () => {
+      const target = Math.round(done / tasks.length * 100);
+      shown = reduced ? target : Math.min(shown + 5, target);
+      setProgress(shown);
+      frame = shown < target ? requestAnimationFrame(step) : 0;
+    };
     const finish = () => {
       if (!active) return;
       done += 1;
-      setProgress(Math.round(done / tasks.length * 100));
+      if (!frame) frame = requestAnimationFrame(step);
     };
     tasks.forEach(task => { void task.then(finish, finish); });
 
     return () => {
       active = false;
+      cancelAnimationFrame(frame);
       if (modal.open) modal.close();
     };
   }, []);
@@ -48,7 +58,7 @@ export default function SiteEntrance() {
     </div>
     <div className="entrance-inner">
       <p className="entrance-kicker">Initializing studio</p>
-      <div className="entrance-counter"><strong>{progress}%</strong><span>Graphene coating &amp; PPF</span></div>
+      <div className="entrance-counter"><strong>{String(progress).padStart(3, "0")}%</strong><span>Graphene coating &amp; PPF</span></div>
       <div className="entrance-progress" role="progressbar" aria-label="Studio assets loaded" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
         <span style={{ width: progress + "%" }} />
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { galleryPhotos } from "../lib/photos";
+import { editorialGallery as galleryPhotos } from "../lib/editorial";
 import WorkshopImage from "./workshop-image";
 
 export default function GalleryShowcase() {
@@ -21,7 +21,9 @@ export default function GalleryShowcase() {
     </figure>
     <ul className="gallery-index" aria-label="Choose a workshop photo">
       {galleryPhotos.map((item, index) => <li key={item.file}>
-        <button type="button" aria-pressed={active === index} onClick={() => setActive(index)}>
+        <button type="button" aria-pressed={active === index} onClick={() => setActive(index)} onFocus={() => setActive(index)} onPointerEnter={event => {
+          if (event.pointerType === "mouse") setActive(index);
+        }}>
           <span className="media-index" aria-hidden="true">{formatIndex(index + 1)}</span>{item.title}
         </button>
       </li>)}

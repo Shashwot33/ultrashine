@@ -1,0 +1,101 @@
+.editorial-panel,.editorial-location,.home-booking form {
+  --panel-ink: #111014;
+  border: 1px solid #ffffff1a;
+  border-radius: 1.15rem;
+  background: radial-gradient(24rem circle at var(--light-x,50%) var(--light-y,0%), #e1284220, transparent 82%), var(--panel-ink);
+  box-shadow: inset 0 1px #ffffff0d, 0 12px 35px #0003;
+}
+.editorial-tools { align-items: stretch; gap: clamp(.8rem,2.5vw,2rem); margin-top: 1.5rem; }
+.editorial-panel h3 { font-size: clamp(1.5rem,3vw,2.8rem); }
+.editorial-panel > p { margin-bottom: 1rem; }
+.editorial-panel .paint-comparison { border: 1px solid #ffffff25; border-radius: .85rem; }
+.editorial-panel .paint-handle { background: #ff4b60; box-shadow: 0 0 17px #ed344f80; }
+.editorial-panel .quote-fields { gap: .8rem; }
+:is(.editorial-panel,.home-booking) :is(select,input,.service-picker summary) {
+  border-radius: .65rem; background-color: #0e0c10; border-color: #ffffff29;
+}
+:is(.editorial-panel,.home-booking) :is(select,input,.service-picker summary):hover { border-color: #ff657b80; }
+:is(.editorial-panel,.home-booking) :is(select,input,.service-picker summary):focus-visible {
+  border-color: #ff5970; outline-offset: 1px; box-shadow: 0 0 0 4px #ff36502b;
+}
+.editorial-panel .quote-summary { border-radius: .75rem; border-color: #ff536b5c; background: #260f18; padding: .9rem 1rem; }
+.editorial-panel .quote-summary strong { color: #ff8b9b; }
+.editorial-gallery-note { margin: .45rem 0 1.15rem !important; }
+.editorial-marquee { overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 4% 96%,transparent); }
+.editorial-track,.editorial-track ul { display: flex; width: max-content; }
+.editorial-track ul { flex: none; list-style: none; padding: 0; margin: 0; }
+.editorial-track li { width: clamp(235px, 29vw, 440px); padding-right: .95rem; }
+.editorial-track a { position: relative; display: block; isolation: isolate; overflow: hidden; border: 1px solid #fff2; border-radius: .9rem; }
+.editorial-track a::after { content:""; position: absolute; inset: 36% 0 0; background: linear-gradient(transparent,#0b070bef); pointer-events:none; }
+.editorial-track img { display: block; width: 100%; height: auto; aspect-ratio: 1.48; object-fit: cover; }
+.editorial-track a span { position: absolute; z-index: 1; inset: auto 1rem .85rem; color: #fff3f4; font-weight: 700; font-size: .83rem; }
+.editorial-stage-photo { position: relative; border: 1px solid #ff718137; border-radius: .95rem; }
+.stage-photo.editorial-stage-photo img.editorial-badge { position: absolute; right: .85rem; bottom: .85rem; width: clamp(80px,10vw,150px); height: auto; aspect-ratio: auto; object-fit: contain; padding: .25rem; background: #08070bcc; border-radius: .35rem; }
+.editorial-location { padding: .75rem !important; }
+.editorial-map { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #ff64765a; border-radius: .75rem; margin-bottom: .75rem; }
+.editorial-map .studio-map-preview { border: 0; border-radius: 0; margin: 0; min-height: 13rem; }
+.editorial-map > span { position: absolute; pointer-events: none; inset: 0; background: linear-gradient(113deg,transparent 30%,#fa435b48 50%,transparent 65%); transform: translateX(-105%); }
+.editorial-service-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: clamp(1.5rem,5vw,5rem); align-items: center; }
+.editorial-service-hero h1,.editorial-gallery-page h1 { text-transform: none; letter-spacing: -.055em; }
+.editorial-service-hero h1 { font-size: clamp(2.75rem,5.2vw,6rem); }
+.editorial-service-hero .button { margin-top: .65rem; border-radius: 999px; }
+.editorial-service-art { position: relative; margin: 0; aspect-ratio: 1.26; overflow: hidden; border-radius: 1.3rem; border: 1px solid #ff6b814a; box-shadow: 0 0 34px #ea234829; }
+.editorial-service-art img { object-fit: cover; }
+.editorial-gallery-page .gallery-showcase { margin-top: 1.4rem; }
+.editorial-gallery-page .gallery-frame { border-radius: 1.25rem; border-color: #ff647644; box-shadow: 0 0 34px #db1e3329; }
+.editorial-gallery-page .gallery-index button { border-radius: .45rem; padding: .9rem .65rem; }
+.editorial-gallery-page .gallery-index button[aria-pressed="true"] { box-shadow: inset 3px 0 #ed4056; }
+.editorial-review-row .review-group { width: max-content; grid-template-columns: repeat(3,clamp(15rem,24vw,19rem)); }
+.editorial-review-row .review-card { aspect-ratio: 1; border-radius: .85rem; border-color: #ff6c813d; background: radial-gradient(ellipse at top left,#391821,#171218 70%); }
+.editorial-review-row .review-track { animation-name: editorial-review-drift; animation-direction: reverse; }
+.ref-home .ref-hero-logo { background: radial-gradient(ellipse at center,#321018 0,#150c12 40%,#0c0b0e 74%); }
+.ref-home .ref-hero-logo img { width: min(69%,700px); filter: brightness(.89) drop-shadow(0 0 25px #d3234342); opacity: .93; }
+@keyframes editorial-drift { to { transform: translateX(-50%); } }
+@keyframes editorial-review-drift { to { transform: translateX(-33.333333%); } }
+@keyframes editorial-in { from { opacity: .35; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-track { animation: editorial-drift 36s linear infinite; }
+  .editorial-track:is(:hover,:focus-within) { animation-play-state: paused; }
+  .editorial-track img,.editorial-service-art img { transition: transform .52s ease; }
+  .editorial-track a:is(:hover,:focus-within) img,.editorial-service-art:hover img { transform: scale(1.055); }
+  .editorial-panel .quote-summary strong,.editorial-service-hero > *, .editorial-gallery-page .gallery-showcase { animation: editorial-in .48s ease both; }
+  .editorial-service-hero > :nth-child(2) { animation-delay: .12s; }
+  .editorial-map:hover > span,.editorial-location:focus-within .editorial-map > span { transform: translateX(105%); transition: transform .85s ease; }
+  :is(.editorial-panel,.home-booking) :is(select,input,.service-picker summary) { transition: border-color .22s, background-color .22s, box-shadow .22s; }
+  .home-booking form { transition: border-color .25s ease, box-shadow .25s ease; }
+  .home-booking form:focus-within { border-color: #f9485d8c; box-shadow: 0 0 30px #ee1a3b20; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-marquee { overflow-x: auto; mask-image: none; }
+  .editorial-track ul[aria-hidden] { display: none; }
+  .editorial-review-row .review-group { width: 100%; grid-template-columns: repeat(auto-fit,minmax(14rem,1fr)); }
+  .editorial-review-row .review-card { aspect-ratio: auto; }
+}
+@media (max-width: 800px) {
+  .editorial-service-hero { grid-template-columns: minmax(0,1fr); }
+  .editorial-service-art { aspect-ratio: 1.45; }
+}
+
+.quote-tool.editorial-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  border-color: #ff4f6942;
+  background: radial-gradient(20rem circle at var(--light-x,55%) var(--light-y,0%),#b81e393a,transparent 85%),linear-gradient(150deg,#22131c,#100e14 72%);
+}
+.quote-tool .quote-fields { margin-top: 0; }
+.quote-tool .quote-fields label { display: grid; gap: .35rem; color: #f4dce3; }
+.quote-tool .quote-fields select { min-height: 44px; padding: .55rem .75rem; border-color: #f26c853d; }
+.quote-tool .quote-summary { margin-top: 0; padding: .9rem 1rem; }
+.quote-tool .quote-summary > div { display: grid; gap: .25rem; }
+.quote-tool .quote-summary small { color: #efb2c1; }
+.quote-tool .quote-summary strong { font-size: clamp(1.45rem,2.8vw,2.1rem); }
+.quote-tool .quote-note { margin: 0; }
+.quote-action { display: flex; justify-content: space-between; align-items: center; gap: .65rem; align-self: stretch; margin-top: auto; padding: .75rem .95rem .75rem 1.05rem; min-height: 48px; color: white; font-size: .88rem; font-weight: 750; border: 1px solid #ff647b70; border-radius: 999px; background: linear-gradient(110deg,#ad1733,#6d1127); }
+.quote-action span { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; flex: none; border-radius: 50%; background: #ffffff24; }
+.quote-action:hover,.quote-action:focus-visible { background: linear-gradient(110deg,#c92340,#901732); box-shadow: 0 0 22px #f53b5c59; }
+@media (prefers-reduced-motion: no-preference) {
+  .quote-action,.quote-action span { transition: box-shadow .24s ease,transform .24s ease; }
+  .quote-action:is(:hover,:focus-visible) span { transform: translate(.15rem,-.15rem); }
+}

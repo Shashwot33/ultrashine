@@ -19,4 +19,7 @@ export const servicePhotos = {
   "ceramic-coating": [photos.neta, photos.coating, photos.rain],
   "paint-protection-film": [photos.hyundai],
   "interior-detailing": [],
+  "express-wash": [],
+  "full-wash": [],
+  "wash-and-detail": [],
 } as const;

@@ -19,19 +19,12 @@ export default function ProtectionMap() {
   return <section className="detail-tool protection-tool" data-spotlight aria-labelledby="protection-title">
     <h3 id="protection-title">Protection by panel</h3>
     <p>Select a panel to see what treatment fits.</p>
-    <div className="protection-layout">
-      <div className="protection-diagram">
-        <div className="car-silhouette" aria-hidden="true"><div className="car-glass" /><div className="car-axles" /></div>
-        {zones.map((item, index) => <button key={item.position} type="button" className={"hotspot hotspot-" + item.position}
-          aria-label={item.name} aria-pressed={selected === index} onClick={() => select(index)}>{index + 1}</button>)}
-      </div>
-      <div>
+    <div className="protection-panel-list">
         <div className="zone-buttons" aria-label="Car panels">
           {zones.map((item, index) => <button type="button" key={item.position} aria-pressed={selected === index} onClick={() => select(index)}>{item.name}</button>)}
         </div>
         <div className="zone-detail" aria-live="polite"><h4>{zone.name}</h4><p>{zone.detail}</p></div>
         <Link className="text-link" href={"/services/" + zone.service}>Explore the service</Link>
-      </div>
     </div>
   </section>;
 }

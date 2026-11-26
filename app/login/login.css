@@ -1,0 +1,24 @@
+body:has(.ultra-login) > :is(.site-header,.site-footer) { display: none; }
+body:has(.ultra-login) { background: #09090c; }
+.ultra-login { min-height: 100svh; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(1.3rem,5vw,5rem); max-width: 1440px; margin: auto; padding: clamp(1.25rem,6vw,6rem); }
+.ultra-login-brand { display: grid; place-items: center; padding: 2rem; min-height: clamp(220px,35vw,530px); border-radius: 1.5rem; border: 1px solid #f754702b; background: radial-gradient(ellipse,#4d1628,#160e17 58%,#0d0a11 84%); }
+.ultra-login-brand img { display: block; width: min(100%,540px); height: auto; filter: drop-shadow(0 0 26px #e02b515d); }
+.ultra-login-panel { padding: clamp(1.35rem,4vw,3.75rem); border-radius: 1.4rem; border: 1px solid #ffffff20; background: linear-gradient(145deg,#20131c,#121016 68%); }
+.ultra-login-panel h1 { text-transform: none; font-size: clamp(2.3rem,5.05vw,5.25rem); letter-spacing: -.055em; }
+.ultra-login-panel form { display: grid; gap: .72rem; margin-top: 1.6rem; }
+.ultra-login-panel label { font-weight: 700; font-size: .85rem; }
+.ultra-login-panel input:not([type=hidden]) { min-height: 48px; width: 100%; padding-inline: 1rem; color: #fff; background: #0d0b10; border: 1px solid #ffffff38; border-radius: .65rem; }
+.ultra-login-panel input:focus-visible { border-color: #ff697e; outline-offset: 2px; }
+.ultra-login-panel button { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: .65rem 1.05rem; margin-top: .45rem; border: 1px solid #f66c8399; border-radius: 999px; background: linear-gradient(110deg,#b21e3b,#7a122a); color: #fff; font-weight: 750; }
+.ultra-login-panel button:hover { box-shadow: 0 0 23px #e52c4d68; }
+.ultra-login-panel .ultra-login-error { margin: .25rem 0; color: #ff9aae; }
+@media (prefers-reduced-motion: no-preference) {
+  .ultra-login-panel { animation: login-in .5s ease both; }
+  .ultra-login-panel button { transition: box-shadow .25s ease; }
+}
+@keyframes login-in { from { opacity: 0; transform: translateY(9px); } }
+@media (max-width:780px) {
+  .ultra-login { grid-template-columns: minmax(0,1fr); align-content: center; }
+  .ultra-login-brand img { width: min(85%,400px); }
+  .ultra-login-brand { min-height: 150px; }
+}

@@ -6,7 +6,7 @@ import { estimateCoverage, estimateDays, estimateEvent, estimateFinishes, estima
 export default function QuoteEstimator() {
   const [plan, setPlan] = useState<Estimate>({ vehicle: "Sedan", finish: "Graphene / ceramic", coverage: "Full body" });
 
-  return <section className="detail-tool quote-tool" data-spotlight aria-labelledby="estimate-title">
+  return <section className="detail-tool quote-tool editorial-panel" data-spotlight aria-labelledby="estimate-title">
     <h3 id="estimate-title">Plan your detail</h3>
     <p>Choose a vehicle, finish and coverage to get a rough turnaround estimate.</p>
     <div className="quote-fields">
@@ -24,9 +24,10 @@ export default function QuoteEstimator() {
       }}>{estimateCoverage.map(item => <option key={item}>{item}</option>)}</select></label>
     </div>
     <div className="quote-summary" aria-live="polite">
-      <strong>{estimateDays(plan)}</strong><span>{plan.vehicle} · {plan.finish} · {plan.coverage}</span>
+      <div><small>Estimated turnaround</small><strong key={estimateDays(plan)}>{estimateDays(plan)}</strong></div>
+      <span>{plan.vehicle} · {plan.finish} · {plan.coverage}</span>
     </div>
     <p className="quote-note">Illustrative planning range. The studio confirms timing, availability and price after inspecting your vehicle.</p>
-    <a className="button" href="#booking" onClick={() => window.dispatchEvent(new CustomEvent(estimateEvent, { detail: plan }))}>Use this estimate in my enquiry</a>
+    <a className="quote-action" href="#booking" onClick={() => window.dispatchEvent(new CustomEvent(estimateEvent, { detail: plan }))}>Add plan to my enquiry <span aria-hidden="true">↗</span></a>
   </section>;
 }
