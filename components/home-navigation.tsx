@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { signOut } from "../app/login/actions";
 
-export default function HomeNavigation() {
+export default function HomeNavigation({ showSignOut }: { showSignOut: boolean }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -32,7 +32,7 @@ export default function HomeNavigation() {
     }}>
       <a href="#home">Home</a><a href="#approach">About us</a><a href="#services">Services</a>
       <Link href="/gallery">Our work</Link><a href="#studios">Studios</a><Link className="ref-button" href="/booking">Book Now</Link>
-      <form action={signOut}><button type="submit" className="slide-signout">Sign out</button></form>
+      {showSignOut && <form action={signOut}><button type="submit" className="slide-signout">Sign out</button></form>}
     </nav>
   </header>;
 }

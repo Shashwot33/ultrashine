@@ -8,6 +8,7 @@ import { facebook, studios } from "../lib/brand";
 import { services } from "../lib/services";
 import SmoothScroll from "../components/smooth-scroll";
 import { signOut } from "./login/actions";
+import { requiresSiteAccess } from "../lib/site-access";
 import "./globals.css";
 import "./editorial.css";
 
@@ -47,7 +48,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div><Wordmark /><p>Auto detailing &amp; accessories in Nepal.</p></div>
       <div><h2>Services</h2>{services.map(service => <Link key={service.id} href={"/services/" + service.id}>{service.name}</Link>)}</div>
       <div><h2>Studios</h2>{studios.map(studio => <a key={studio.name} href={"tel:" + studio.phone}>{studio.name} · {studio.display}</a>)}</div>
-      <div><h2>Connect</h2><Link href="/contact">Contact</Link><Link href="/#reviews">Reviews</Link><a href={facebook}>Facebook</a><form action={signOut}><button className="slide-signout" type="submit">Sign out</button></form></div>
+      <div><h2>Connect</h2><Link href="/contact">Contact</Link><Link href="/#reviews">Reviews</Link><a href={facebook}>Facebook</a>{requiresSiteAccess() && <form action={signOut}><button className="slide-signout" type="submit">Sign out</button></form>}</div>
       <a className="footer-top" href="#top">Back to top</a>
     </footer>
   </body></html>;

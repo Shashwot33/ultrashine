@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { accessCookie, hasAccess, siteDestination } from "./lib/site-access";
+import { accessCookie, hasAccess, requiresSiteAccess, siteDestination } from "./lib/site-access";
 
 export function proxy(request: NextRequest) {
+  if (!requiresSiteAccess()) return NextResponse.next();
   const { pathname, search } = request.nextUrl;
   if (pathname === "/login" || pathname.startsWith("/api/staff/")) return NextResponse.next();
 

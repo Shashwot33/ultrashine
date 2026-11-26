@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { accessConfigured, accessCookie, hasAccess, siteDestination } from "../../lib/site-access";
+import { accessConfigured, accessCookie, hasAccess, requiresSiteAccess, siteDestination } from "../../lib/site-access";
 import { signIn } from "./actions";
 import "./login.css";
 
@@ -10,6 +10,7 @@ export const metadata = { title: "Sign in", robots: { index: false, follow: fals
 export default async function Login({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const params = await searchParams;
   const next = siteDestination(params.next);
+  if (!requiresSiteAccess()) redirect(next);
   if (hasAccess((await cookies()).get(accessCookie)?.value)) redirect(next);
   const configured = accessConfigured();
 

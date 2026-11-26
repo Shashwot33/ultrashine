@@ -3,6 +3,8 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 export const accessCookie = "ultrashine_access";
 export const accessDuration = 8 * 60 * 60;
 
+export function requiresSiteAccess() { return process.env.ULTRASHINE_REQUIRE_LOGIN === "true"; }
+
 function config() {
   const password = process.env.ULTRASHINE_ACCESS_PASSWORD;
   const secret = process.env.ULTRASHINE_SESSION_SECRET;

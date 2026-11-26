@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { facebook, studios } from "../lib/brand";
 import { services } from "../lib/services";
+import { requiresSiteAccess } from "../lib/site-access";
 import ScrollEffects from "../components/scroll-effects";
 import SiteEntrance from "../components/site-entrance";
 import GoogleReviews from "../components/google-reviews";
@@ -36,7 +37,7 @@ export default function Home() {
   return <div className="ref-home" id="home">
     <ScrollEffects />
     <SiteEntrance />
-    <HomeNavigation />
+    <HomeNavigation showSignOut={requiresSiteAccess()} />
 
     <section className="ref-hero" aria-labelledby="hero-title">
       <h1 className="ref-sr" id="hero-title" tabIndex={-1}>UltraShine Nepal</h1>
